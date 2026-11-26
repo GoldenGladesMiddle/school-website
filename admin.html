@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal | Golden Glades Middle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0 1.5rem;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.75rem;
+    }
+    .admin-tab-btn {
+      padding: 0.5rem 0.9rem;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .admin-tab-btn.is-active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .admin-panel {
+      display: none;
+    }
+    .admin-panel.is-active {
+      display: block;
+    }
+    .editor-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      background: #f8fafc;
+    }
+    .editor-box h3 {
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Banner -->
+  <div class="top-banner">
+    <div class="container banner-inner">
+      <span><strong>Now Hiring:</strong> Join the Golden Glades Middle team for the upcoming term.</span>
+      <a href="https://careers.goldengladesms.org" target="_blank" rel="noopener">Apply via Careers &rarr;</a>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.png" alt="Golden Glades Middle Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">Golden Glades Middle</span>
+          <span class="brand-motto">Where Future Leaders Strive</span>
+        </div>
+      </a>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">&#9776;</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+
+        <!-- About Dropdown -->
+        <div class="nav-item">
+          <button class="dropdown-trigger" type="button">About &#9662;</button>
+          <ul class="dropdown-menu">
+            <li><a href="about/directors-message.html">Director's Message</a></li>
+            <li><a href="about/senior-leadership.html">Senior Leadership</a></li>
+            <li><a href="about/block-schedule.html">Block Schedule</a></li>
+            <li><a href="about/staff-directory.html">Staff Directory</a></li>
+            <li><a href="about/our-school.html">Our School</a></li>
+            <li><a href="about/mission-vision.html">Mission and Vision</a></li>
+          </ul>
+        </div>
+
+        <!-- Academics Dropdown -->
+        <div class="nav-item">
+          <button class="dropdown-trigger" type="button">Academics &#9662;</button>
+          <ul class="dropdown-menu">
+            <li class="has-sub">
+              <a href="academics/courses.html">Courses &amp; Subjects &rsaquo;</a>
+              <ul class="sub-menu">
+                <li><a href="academics/courses/art.html">Art</a></li>
+                <li><a href="academics/courses/culinary-arts.html">Culinary Arts</a></li>
+                <li><a href="academics/courses/english.html">English</a></li>
+                <li><a href="academics/courses/gym.html">Gym</a></li>
+                <li><a href="academics/courses/history.html">History</a></li>
+                <li><a href="academics/courses/science.html">Science</a></li>
+                <li><a href="academics/courses/speech-debate.html">Speech &amp; Debate</a></li>
+                <li><a href="academics/courses/theatre.html">Theatre</a></li>
+              </ul>
+            </li>
+            <li class="has-sub">
+              <a href="academics/grade-levels.html">Grade Levels &rsaquo;</a>
+              <ul class="sub-menu">
+                <li><a href="academics/grades/grade-5.html">5th Grade</a></li>
+                <li><a href="academics/grades/grade-6.html">6th Grade</a></li>
+                <li><a href="academics/grades/grade-7.html">7th Grade</a></li>
+                <li><a href="academics/grades/grade-8.html">8th Grade</a></li>
+                <li><a href="academics/grades/special-education.html">Special Education</a></li>
+              </ul>
+            </li>
+            <li><a href="academics/academic-calendar.html">Academic Calendar</a></li>
+            <li><a href="academics/curriculum-resources.html">Curriculum Guides &amp; Resources</a></li>
+          </ul>
+        </div>
+
+        <!-- Students Dropdown -->
+        <div class="nav-item">
+          <button class="dropdown-trigger" type="button">Students &#9662;</button>
+          <ul class="dropdown-menu">
+            <li><a href="students/activities-clubs.html">Activities &amp; Clubs</a></li>
+            <li><a href="students/athletics.html">Athletics</a></li>
+            <li><a href="students/attendance.html">Attendance</a></li>
+            <li><a href="students/code-of-conduct.html">Code of Student Conduct</a></li>
+            <li><a href="students/mental-health.html">Mental Health Resources</a></li>
+          </ul>
+        </div>
+
+        <!-- Staff Dropdown -->
+        <div class="nav-item">
+          <button class="dropdown-trigger" type="button">Staff &#9662;</button>
+          <ul class="dropdown-menu">
+            <li>
+              <a href="https://careers.goldengladesms.org" target="_blank" rel="noopener">
+                Careers &nearr;
+              </a>
+            </li>
+            <li>
+              <a href="https://staffdocs.goldengladesms.org" target="_blank" rel="noopener">
+                Staff Handbook &nearr;
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <a href="contact.html" class="btn btn-primary">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Subpage Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span>Admin Portal</span>
+      </div>
+      <h1>Admin Portal</h1>
+      <p>Sign in with your administrator credentials to manage announcements, events, director message, leadership, and staff directory.</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="page-content">
+    <div class="container subpage-grid">
+
+      <div class="admin-stack">
+
+        <!-- Sign In Card -->
+        <article class="content-card" id="loginCard">
+          <span class="section-tag">Supabase Authentication</span>
+          <h2>Administrator Sign In</h2>
+          <p>Sign in using <strong>admin@goldengladesms.org</strong> and your account password.</p>
+
+          <form class="contact-form" id="adminLoginForm" method="post" action="#" novalidate>
+            <div class="form-group">
+              <label for="adminEmail">Email Address <span class="req">*</span></label>
+              <input
+                type="email"
+                id="adminEmail"
+                name="adminEmail"
+                value="admin@goldengladesms.org"
+                placeholder="admin@goldengladesms.org"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="adminPassword">Password <span class="req">*</span></label>
+              <div class="password-input-wrap">
+                <input
+                  type="password"
+                  id="adminPassword"
+                  name="adminPassword"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button type="button" class="btn btn-outline password-toggle" id="togglePasswordBtn">
+                  Show
+                </button>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="loginSubmitBtn">Sign In</button>
+            </div>
+
+            <div class="form-feedback" id="loginFeedback" role="alert" aria-live="polite"></div>
+          </form>
+        </article>
+
+        <!-- Authenticated Editor Workspace -->
+        <div id="adminWorkspace" class="is-hidden">
+          <article class="content-card">
+            <div class="admin-session-bar">
+              <div>
+                <span class="section-tag">Authenticated Session</span>
+                <h2>Campus Content Editor</h2>
+                <p id="signedInEmail" class="admin-session-sub">Signed in as admin@goldengladesms.org</p>
+              </div>
+              <button type="button" class="btn btn-outline" id="logoutBtn">Sign Out</button>
+            </div>
+
+            <!-- Section Tabs -->
+            <div class="admin-tabs" role="tablist" aria-label="Editable Sections">
+              <button type="button" class="admin-tab-btn is-active" data-tab="announcementsTab">Announcements &amp; Events</button>
+              <button type="button" class="admin-tab-btn" data-tab="directorTab">Director's Message</button>
+              <button type="button" class="admin-tab-btn" data-tab="leadershipTab">Senior Leadership</button>
+              <button type="button" class="admin-tab-btn" data-tab="directoryTab">Staff Directory</button>
+            </div>
+
+            <form class="contact-form" id="portalEditorForm" novalidate>
+
+              <!-- 1. Announcements & Upcoming Events -->
+              <div class="admin-panel is-active" id="announcementsTab">
+                <div class="editor-box">
+                  <h3>Announcement 1</h3>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="news1Date">Date</label>
+                      <input type="text" id="news1Date" />
+                    </div>
+                    <div class="form-group">
+                      <label for="news1Title">Title</label>
+                      <input type="text" id="news1Title" />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="news1Body">Summary</label>
+                    <textarea id="news1Body" rows="2"></textarea>
+                  </div>
+                </div>
+
+                <div class="editor-box">
+                  <h3>Announcement 2</h3>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="news2Date">Date</label>
+                      <input type="text" id="news2Date" />
+                    </div>
+                    <div class="form-group">
+                      <label for="news2Title">Title</label>
+                      <input type="text" id="news2Title" />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="news2Body">Summary</label>
+                    <textarea id="news2Body" rows="2"></textarea>
+                  </div>
+                </div>
+
+                <div class="editor-box">
+                  <h3>Upcoming Events</h3>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="ev1Month">Event 1 Month</label>
+                      <input type="text" id="ev1Month" />
+                    </div>
+                    <div class="form-group">
+                      <label for="ev1Day">Event 1 Day</label>
+                      <input type="text" id="ev1Day" />
+                    </div>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="ev1Title">Event 1 Title</label>
+                      <input type="text" id="ev1Title" />
+                    </div>
+                    <div class="form-group">
+                      <label for="ev1Meta">Event 1 Location / Details</label>
+                      <input type="text" id="ev1Meta" />
+                    </div>
+                  </div>
+
+                  <hr />
+
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="ev2Month">Event 2 Month</label>
+                      <input type="text" id="ev2Month" />
+                    </div>
+                    <div class="form-group">
+                      <label for="ev2Day">Event 2 Day</label>
+                      <input type="text" id="ev2Day" />
+                    </div>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="ev2Title">Event 2 Title</label>
+                      <input type="text" id="ev2Title" />
+                    </div>
+                    <div class="form-group">
+                      <label for="ev2Meta">Event 2 Location / Details</label>
+                      <input type="text" id="ev2Meta" />
+                    </div>
+                  </div>
+
+                  <hr />
+
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="ev3Month">Event 3 Month</label>
+                      <input type="text" id="ev3Month" />
+                    </div>
+                    <div class="form-group">
+                      <label for="ev3Day">Event 3 Day</label>
+                      <input type="text" id="ev3Day" />
+                    </div>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="ev3Title">Event 3 Title</label>
+                      <input type="text" id="ev3Title" />
+                    </div>
+                    <div class="form-group">
+                      <label for="ev3Meta">Event 3 Location / Details</label>
+                      <input type="text" id="ev3Meta" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Director's Message -->
+              <div class="admin-panel" id="directorTab">
+                <div class="editor-box">
+                  <h3>Director Profile &amp; Greeting</h3>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="dirName">Director Name</label>
+                      <input type="text" id="dirName" />
+                    </div>
+                    <div class="form-group">
+                      <label for="dirRole">Role Subtitle</label>
+                      <input type="text" id="dirRole" />
+                    </div>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="dirInitials">Badge Initials</label>
+                      <input type="text" id="dirInitials" />
+                    </div>
+                    <div class="form-group">
+                      <label for="dirGreeting">Greeting</label>
+                      <input type="text" id="dirGreeting" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="editor-box">
+                  <h3>Letter Body &amp; Sign-Off</h3>
+                  <div class="form-group">
+                    <label for="dirBody">Message Body (Separate paragraphs with a blank line)</label>
+                    <textarea id="dirBody" rows="10"></textarea>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="dirClosing">Closing Word</label>
+                      <input type="text" id="dirClosing" />
+                    </div>
+                    <div class="form-group">
+                      <label for="dirSignoffName">Sign-Off Name</label>
+                      <input type="text" id="dirSignoffName" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Senior Leadership -->
+              <div class="admin-panel" id="leadershipTab">
+                <div class="editor-box">
+                  <h3>Vice Director</h3>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="slt1Name">Display Name</label>
+                      <input type="text" id="slt1Name" />
+                    </div>
+                    <div class="form-group">
+                      <label for="slt1Title">Title</label>
+                      <input type="text" id="slt1Title" />
+                    </div>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="slt1Img">Portrait Image URL / Path</label>
+                      <input type="text" id="slt1Img" />
+                    </div>
+                    <div class="form-group">
+                      <label for="slt1Alt">Portrait Alt / Placeholder Text</label>
+                      <input type="text" id="slt1Alt" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="editor-box">
+                  <h3>Director</h3>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="slt2Name">Display Name</label>
+                      <input type="text" id="slt2Name" />
+                    </div>
+                    <div class="form-group">
+                      <label for="slt2Title">Title</label>
+                      <input type="text" id="slt2Title" />
+                    </div>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="slt2Img">Portrait Image URL / Path</label>
+                      <input type="text" id="slt2Img" />
+                    </div>
+                    <div class="form-group">
+                      <label for="slt2Alt">Portrait Alt / Placeholder Text</label>
+                      <input type="text" id="slt2Alt" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="editor-box">
+                  <h3>Dean of Students</h3>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="slt3Name">Display Name</label>
+                      <input type="text" id="slt3Name" />
+                    </div>
+                    <div class="form-group">
+                      <label for="slt3Title">Title</label>
+                      <input type="text" id="slt3Title" />
+                    </div>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="slt3Img">Portrait Image URL / Path (leave blank for Portrait Coming Soon)</label>
+                      <input type="text" id="slt3Img" />
+                    </div>
+                    <div class="form-group">
+                      <label for="slt3Alt">Portrait Alt / Placeholder Text</label>
+                      <input type="text" id="slt3Alt" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4. Staff Directory -->
+              <div class="admin-panel" id="directoryTab">
+                <div class="editor-box">
+                  <h3>School Director Entry</h3>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="dirStaff1Name">Name</label>
+                      <input type="text" id="dirStaff1Name" />
+                    </div>
+                    <div class="form-group">
+                      <label for="dirStaff1Role">Role</label>
+                      <input type="text" id="dirStaff1Role" />
+                    </div>
+                  </div>
+                  <div class="form-row-3">
+                    <div class="form-group">
+                      <label for="dirStaff1Handle">Roblox Handle</label>
+                      <input type="text" id="dirStaff1Handle" />
+                    </div>
+                    <div class="form-group">
+                      <label for="dirStaff1Room">Room</label>
+                      <input type="text" id="dirStaff1Room" />
+                    </div>
+                    <div class="form-group">
+                      <label for="dirStaff1Ext">Extension</label>
+                      <input type="text" id="dirStaff1Ext" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="editor-box">
+                  <h3>Vice Director Entry</h3>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="dirStaff2Name">Name</label>
+                      <input type="text" id="dirStaff2Name" />
+                    </div>
+                    <div class="form-group">
+                      <label for="dirStaff2Role">Role</label>
+                      <input type="text" id="dirStaff2Role" />
+                    </div>
+                  </div>
+                  <div class="form-row-3">
+                    <div class="form-group">
+                      <label for="dirStaff2Handle">Roblox Handle</label>
+                      <input type="text" id="dirStaff2Handle" />
+                    </div>
+                    <div class="form-group">
+                      <label for="dirStaff2Room">Room</label>
+                      <input type="text" id="dirStaff2Room" />
+                    </div>
+                    <div class="form-group">
+                      <label for="dirStaff2Ext">Extension</label>
+                      <input type="text" id="dirStaff2Ext" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="editor-box">
+                  <h3>Dean of Students Entry</h3>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="dirStaff3Name">Name</label>
+                      <input type="text" id="dirStaff3Name" />
+                    </div>
+                    <div class="form-group">
+                      <label for="dirStaff3Role">Role</label>
+                      <input type="text" id="dirStaff3Role" />
+                    </div>
+                  </div>
+                  <div class="form-row-3">
+                    <div class="form-group">
+                      <label for="dirStaff3Handle">Roblox Handle</label>
+                      <input type="text" id="dirStaff3Handle" />
+                    </div>
+                    <div class="form-group">
+                      <label for="dirStaff3Room">Room</label>
+                      <input type="text" id="dirStaff3Room" />
+                    </div>
+                    <div class="form-group">
+                      <label for="dirStaff3Ext">Extension</label>
+                      <input type="text" id="dirStaff3Ext" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="editor-box">
+                  <h3>Campus Operations — Security Desk</h3>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="opsName">Desk Name</label>
+                      <input type="text" id="opsName" />
+                    </div>
+                    <div class="form-group">
+                      <label for="opsRole">Department Label</label>
+                      <input type="text" id="opsRole" />
+                    </div>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="opsSub">Dispatch Subtitle</label>
+                      <input type="text" id="opsSub" />
+                    </div>
+                    <div class="form-group">
+                      <label for="opsExt">Extension Badge</label>
+                      <input type="text" id="opsExt" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save All Edits</button>
+                <button type="button" class="btn btn-outline" id="exportJsonBtn">Export JSON</button>
+                <button type="button" class="btn btn-outline" id="resetDefaultsBtn">Reset Defaults</button>
+              </div>
+
+              <div class="form-feedback" id="editorFeedback" role="status" aria-live="polite"></div>
+            </form>
+          </article>
+        </div>
+
+      </div>
+
+      <aside class="sidebar-stack">
+        <div class="sidebar-card">
+          <h3>Pages &amp; Links</h3>
+          <ul class="sidebar-nav">
+            <li><a href="index.html">Home Page</a></li>
+            <li><a href="about/directors-message.html">Director's Message</a></li>
+            <li><a href="about/senior-leadership.html">Senior Leadership</a></li>
+            <li><a href="about/staff-directory.html">Staff Directory</a></li>
+            <li><a href="https://careers.goldengladesms.org" target="_blank" rel="noopener">Careers Portal &nearr;</a></li>
+            <li><a href="https://staffdocs.goldengladesms.org" target="_blank" rel="noopener">Staff Handbook &nearr;</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand">
+          <img src="assets/images/logo.png" alt="Golden Glades Middle Logo" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-name">Golden Glades Middle</span>
+            <span class="brand-motto">Empowering Leaders. Inspiring Excellence.</span>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Official campus hub for students, families, and staff of Golden Glades Middle.
+        </p>
+
+        <div class="social-links" aria-label="Social Media Platforms">
+          <a href="https://www.roblox.com/communities/8284465" class="social-btn" target="_blank" rel="noopener" aria-label="Roblox Group" title="Roblox Group">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M5.164 0L0 18.836 18.836 24 24 5.164 5.164 0zm8.716 14.43l-4.31-1.155 1.155-4.31 4.31 1.155-1.155 4.31z"/>
+            </svg>
+          </a>
+          <a href="https://discord.gg/wz44AhvSnD" class="social-btn" target="_blank" rel="noopener" aria-label="Discord" title="Discord">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+            </svg>
+          </a>
+          <a href="https://www.youtube.com/@goldengladesms" class="social-btn" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/goldengladesms" class="social-btn" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <a href="https://x.com/goldengladesms" class="social-btn" target="_blank" rel="noopener" aria-label="X" title="X">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4>About &amp; Academics</h4>
+        <ul class="footer-links">
+          <li><a href="about/directors-message.html">Director's Message</a></li>
+          <li><a href="about/senior-leadership.html">Senior Leadership</a></li>
+          <li><a href="about/block-schedule.html">Block Schedule</a></li>
+          <li><a href="academics/courses.html">Courses &amp; Subjects</a></li>
+          <li><a href="academics/grade-levels.html">Grade Levels</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Students &amp; Staff</h4>
+        <ul class="footer-links">
+          <li><a href="students/activities-clubs.html">Activities &amp; Clubs</a></li>
+          <li><a href="students/code-of-conduct.html">Code of Student Conduct</a></li>
+          <li><a href="https://careers.goldengladesms.org" target="_blank" rel="noopener">Careers &nearr;</a></li>
+          <li><a href="https://staffdocs.goldengladesms.org" target="_blank" rel="noopener">Staff Handbook &nearr;</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Golden Glades Middle. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="students/code-of-conduct.html">Code of Conduct</a>
+        <span>&bull;</span>
+        <a href="contact.html">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (function () {
+      const SUPABASE_URL = 'https://coltxjqtvppnbdcggmdh.supabase.co';
+      const SUPABASE_ANON_KEY =
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNvbHR4anF0dnBwbmJkY2dnbWRoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA5ODAyOTksImV4cCI6MjEwNjU1NjI5OX0.2KYPor5i0UlWlRjlOfcIb0g_KTqewvoVHabxPhU3fzw';
+      const ADMIN_EMAIL = 'admin@goldengladesms.org';
+      const STORAGE_KEY = 'ggm_portal_data_v1';
+
+      const defaultData = {
+        announcements: [
+          {
+            date: 'November 2026',
+            title: 'Staff Applications Now Open',
+            body: 'Golden Glades Middle is currently accepting applications for teaching, support, and administrative roles. Visit our Careers portal to apply.'
+          },
+          {
+            date: 'November 2026',
+            title: 'Updated Student Ranking & Campus Systems',
+            body: 'Our campus enrollment and ranking systems have been upgraded for faster student onboarding ahead of upcoming school sessions.'
+          }
+        ],
+        events: [
+          { month: 'NOV', day: '27', title: 'Regular School Session', meta: 'Main Campus • All Grade Levels' },
+          { month: 'NOV', day: '30', title: 'Campus Picture Day', meta: 'Auditorium • Formal Uniform Required' },
+          { month: 'DEC', day: '04', title: 'Panther Leadership Assembly', meta: 'Main Gymnasium • Afternoon Block' }
+        ],
+        directorMessage: {
+          initials: 'KJ',
+          name: 'Kel Jordan',
+          role: 'Director at Golden Glades Middle',
+          greeting: 'Dear GGM Community,',
+          body: [
+            'It is with great excitement and gratitude that I introduce myself as the School Director at Golden Glades Middle. I am truly honored to lead a vibrant and diverse community, where every voice shall be valued and heard and every achievement, big or small, is celebrated.',
+            'Our school\'s motto, "Where Future Leaders Strive", serves as our daily call to action. It is a powerful reminder that education is not just about what we learn in the classrooms but about how we grow, challenge ourselves, and prepare to impact the world around us. Whether through rigorous inquiries in Science and History, creative expression in Theatre and Art, or practical skill-building in our Culinary Arts and Gym classes, we are committed to helping every student from 5th to 8th grade and our SPED program to take the next step in their leadership journey.',
+            'At Golden Glades Middle, I believe in nurturing our students academically, socially, and emotionally. My vision is to build on our strong foundation by fostering a safe, inclusive, and inspiring environment where students are empowered to reach their fullest potential. Together with our dedicated staff and our engaged community, we will continue to cultivate a culture of excellence, curiosity, and kindness.',
+            'Thank you for being part of our story. Let\'s strive for greatness and make this school year our best one.'
+          ].join('\n\n'),
+          closing: 'Warmly,',
+          signoffName: 'Mr. Kel Jordan'
+        },
+        seniorLeadership: [
+          { name: 'MS. K. FEVER', title: 'Vice Director', img: '', alt: 'Ms. K. Fever — Vice Director' },
+          { name: 'MR. K. JORDAN', title: 'Director', img: '', alt: 'Mr. K. Jordan — Director' },
+          { name: 'MS. N. REDDING', title: 'Dean of Students', img: '', alt: 'Portrait Coming Soon' }
+        ],
+        staffDirectory: {
+          leadership: [
+            { name: 'Kel Jordan', role: 'School Director', handle: '@lilman110200', room: 'Rm. 1102', ext: 'Ext. 2103' },
+            { name: 'Kita Fever', role: 'Vice Director', handle: '@iixButterflyax', room: 'Rm. 1103', ext: 'Ext. 2104' },
+            { name: 'N. Redding', role: 'Dean of Students', handle: '@Niyla0221', room: 'Rm. 1104', ext: 'Ext. 2105' }
+          ],
+          operations: {
+            name: 'Security Desk',
+            role: 'Campus Security & Safety',
+            sub: 'Main Campus Dispatch',
+            ext: 'Ext. 2199'
+          }
+        }
+      };
+
+      const loginCard = document.getElementById('loginCard');
+      const adminWorkspace = document.getElementById('adminWorkspace');
+      const signedInEmail = document.getElementById('signedInEmail');
+      const loginForm = document.getElementById('adminLoginForm');
+      const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+      const emailInput = document.getElementById('adminEmail');
+      const passwordInput = document.getElementById('adminPassword');
+      const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+      const loginFeedback = document.getElementById('loginFeedback');
+      const logoutBtn = document.getElementById('logoutBtn');
+
+      const editorForm = document.getElementById('portalEditorForm');
+      const editorFeedback = document.getElementById('editorFeedback');
+      const exportJsonBtn = document.getElementById('exportJsonBtn');
+      const resetDefaultsBtn = document.getElementById('resetDefaultsBtn');
+
+      if (!loginForm) return;
+
+      if (!emailInput.value.trim()) {
+        emailInput.value = ADMIN_EMAIL;
+      }
+
+      if (window.location.search) {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+
+      // Tab switching
+      document.querySelectorAll('.admin-tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const targetId = btn.getAttribute('data-tab');
+          document.querySelectorAll('.admin-tab-btn').forEach(function (b) {
+            b.classList.remove('is-active');
+          });
+          document.querySelectorAll('.admin-panel').forEach(function (p) {
+            p.classList.remove('is-active');
+          });
+          btn.classList.add('is-active');
+          const panel = document.getElementById(targetId);
+          if (panel) panel.classList.add('is-active');
+        });
+      });
+
+      function loadPortalData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(defaultData));
+          const parsed = JSON.parse(raw);
+          return {
+            announcements: Array.isArray(parsed.announcements) && parsed.announcements.length === 2
+              ? parsed.announcements
+              : defaultData.announcements,
+            events: Array.isArray(parsed.events) && parsed.events.length === 3
+              ? parsed.events
+              : defaultData.events,
+            directorMessage: Object.assign({}, defaultData.directorMessage, parsed.directorMessage || {}),
+            seniorLeadership: Array.isArray(parsed.seniorLeadership) && parsed.seniorLeadership.length === 3
+              ? parsed.seniorLeadership
+              : defaultData.seniorLeadership,
+            staffDirectory: {
+              leadership: Array.isArray(parsed.staffDirectory?.leadership) && parsed.staffDirectory.leadership.length === 3
+                ? parsed.staffDirectory.leadership
+                : defaultData.staffDirectory.leadership,
+              operations: Object.assign({}, defaultData.staffDirectory.operations, parsed.staffDirectory?.operations || {})
+            }
+          };
+        } catch (_err) {
+          return JSON.parse(JSON.stringify(defaultData));
+        }
+      }
+
+      function savePortalData(data) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      }
+
+      function populateForm(data) {
+        document.getElementById('news1Date').value = data.announcements[0].date;
+        document.getElementById('news1Title').value = data.announcements[0].title;
+        document.getElementById('news1Body').value = data.announcements[0].body;
+
+        document.getElementById('news2Date').value = data.announcements[1].date;
+        document.getElementById('news2Title').value = data.announcements[1].title;
+        document.getElementById('news2Body').value = data.announcements[1].body;
+
+        document.getElementById('ev1Month').value = data.events[0].month;
+        document.getElementById('ev1Day').value = data.events[0].day;
+        document.getElementById('ev1Title').value = data.events[0].title;
+        document.getElementById('ev1Meta').value = data.events[0].meta;
+
+        document.getElementById('ev2Month').value = data.events[1].month;
+        document.getElementById('ev2Day').value = data.events[1].day;
+        document.getElementById('ev2Title').value = data.events[1].title;
+        document.getElementById('ev2Meta').value = data.events[1].meta;
+
+        document.getElementById('ev3Month').value = data.events[2].month;
+        document.getElementById('ev3Day').value = data.events[2].day;
+        document.getElementById('ev3Title').value = data.events[2].title;
+        document.getElementById('ev3Meta').value = data.events[2].meta;
+
+        document.getElementById('dirName').value = data.directorMessage.name;
+        document.getElementById('dirRole').value = data.directorMessage.role;
+        document.getElementById('dirInitials').value = data.directorMessage.initials;
+        document.getElementById('dirGreeting').value = data.directorMessage.greeting;
+        document.getElementById('dirBody').value = data.directorMessage.body;
+        document.getElementById('dirClosing').value = data.directorMessage.closing;
+        document.getElementById('dirSignoffName').value = data.directorMessage.signoffName;
+
+        document.getElementById('slt1Name').value = data.seniorLeadership[0].name;
+        document.getElementById('slt1Title').value = data.seniorLeadership[0].title;
+        document.getElementById('slt1Img').value = data.seniorLeadership[0].img;
+        document.getElementById('slt1Alt').value = data.seniorLeadership[0].alt;
+
+        document.getElementById('slt2Name').value = data.seniorLeadership[1].name;
+        document.getElementById('slt2Title').value = data.seniorLeadership[1].title;
+        document.getElementById('slt2Img').value = data.seniorLeadership[1].img;
+        document.getElementById('slt2Alt').value = data.seniorLeadership[1].alt;
+
+        document.getElementById('slt3Name').value = data.seniorLeadership[2].name;
+        document.getElementById('slt3Title').value = data.seniorLeadership[2].title;
+        document.getElementById('slt3Img').value = data.seniorLeadership[2].img;
+        document.getElementById('slt3Alt').value = data.seniorLeadership[2].alt;
+
+        document.getElementById('dirStaff1Name').value = data.staffDirectory.leadership[0].name;
+        document.getElementById('dirStaff1Role').value = data.staffDirectory.leadership[0].role;
+        document.getElementById('dirStaff1Handle').value = data.staffDirectory.leadership[0].handle;
+        document.getElementById('dirStaff1Room').value = data.staffDirectory.leadership[0].room;
+        document.getElementById('dirStaff1Ext').value = data.staffDirectory.leadership[0].ext;
+
+        document.getElementById('dirStaff2Name').value = data.staffDirectory.leadership[1].name;
+        document.getElementById('dirStaff2Role').value = data.staffDirectory.leadership[1].role;
+        document.getElementById('dirStaff2Handle').value = data.staffDirectory.leadership[1].handle;
+        document.getElementById('dirStaff2Room').value = data.staffDirectory.leadership[1].room;
+        document.getElementById('dirStaff2Ext').value = data.staffDirectory.leadership[1].ext;
+
+        document.getElementById('dirStaff3Name').value = data.staffDirectory.leadership[2].name;
+        document.getElementById('dirStaff3Role').value = data.staffDirectory.leadership[2].role;
+        document.getElementById('dirStaff3Handle').value = data.staffDirectory.leadership[2].handle;
+        document.getElementById('dirStaff3Room').value = data.staffDirectory.leadership[2].room;
+        document.getElementById('dirStaff3Ext').value = data.staffDirectory.leadership[2].ext;
+
+        document.getElementById('opsName').value = data.staffDirectory.operations.name;
+        document.getElementById('opsRole').value = data.staffDirectory.operations.role;
+        document.getElementById('opsSub').value = data.staffDirectory.operations.sub;
+        document.getElementById('opsExt').value = data.staffDirectory.operations.ext;
+      }
+
+      function readFormData() {
+        return {
+          announcements: [
+            {
+              date: document.getElementById('news1Date').value.trim(),
+              title: document.getElementById('news1Title').value.trim(),
+              body: document.getElementById('news1Body').value.trim()
+            },
+            {
+              date: document.getElementById('news2Date').value.trim(),
+              title: document.getElementById('news2Title').value.trim(),
+              body: document.getElementById('news2Body').value.trim()
+            }
+          ],
+          events: [
+            {
+              month: document.getElementById('ev1Month').value.trim(),
+              day: document.getElementById('ev1Day').value.trim(),
+              title: document.getElementById('ev1Title').value.trim(),
+              meta: document.getElementById('ev1Meta').value.trim()
+            },
+            {
+              month: document.getElementById('ev2Month').value.trim(),
+              day: document.getElementById('ev2Day').value.trim(),
+              title: document.getElementById('ev2Title').value.trim(),
+              meta: document.getElementById('ev2Meta').value.trim()
+            },
+            {
+              month: document.getElementById('ev3Month').value.trim(),
+              day: document.getElementById('ev3Day').value.trim(),
+              title: document.getElementById('ev3Title').value.trim(),
+              meta: document.getElementById('ev3Meta').value.trim()
+            }
+          ],
+          directorMessage: {
+            initials: document.getElementById('dirInitials').value.trim(),
+            name: document.getElementById('dirName').value.trim(),
+            role: document.getElementById('dirRole').value.trim(),
+            greeting: document.getElementById('dirGreeting').value.trim(),
+            body: document.getElementById('dirBody').value,
+            closing: document.getElementById('dirClosing').value.trim(),
+            signoffName: document.getElementById('dirSignoffName').value.trim()
+          },
+          seniorLeadership: [
+            {
+              name: document.getElementById('slt1Name').value.trim(),
+              title: document.getElementById('slt1Title').value.trim(),
+              img: document.getElementById('slt1Img').value.trim(),
+              alt: document.getElementById('slt1Alt').value.trim()
+            },
+            {
+              name: document.getElementById('slt2Name').value.trim(),
+              title: document.getElementById('slt2Title').value.trim(),
+              img: document.getElementById('slt2Img').value.trim(),
+              alt: document.getElementById('slt2Alt').value.trim()
+            },
+            {
+              name: document.getElementById('slt3Name').value.trim(),
+              title: document.getElementById('slt3Title').value.trim(),
+              img: document.getElementById('slt3Img').value.trim(),
+              alt: document.getElementById('slt3Alt').value.trim()
+            }
+          ],
+          staffDirectory: {
+            leadership: [
+              {
+                name: document.getElementById('dirStaff1Name').value.trim(),
+                role: document.getElementById('dirStaff1Role').value.trim(),
+                handle: document.getElementById('dirStaff1Handle').value.trim(),
+                room: document.getElementById('dirStaff1Room').value.trim(),
+                ext: document.getElementById('dirStaff1Ext').value.trim()
+              },
+              {
+                name: document.getElementById('dirStaff2Name').value.trim(),
+                role: document.getElementById('dirStaff2Role').value.trim(),
+                handle: document.getElementById('dirStaff2Handle').value.trim(),
+                room: document.getElementById('dirStaff2Room').value.trim(),
+                ext: document.getElementById('dirStaff2Ext').value.trim()
+              },
+              {
+                name: document.getElementById('dirStaff3Name').value.trim(),
+                role: document.getElementById('dirStaff3Role').value.trim(),
+                handle: document.getElementById('dirStaff3Handle').value.trim(),
+                room: document.getElementById('dirStaff3Room').value.trim(),
+                ext: document.getElementById('dirStaff3Ext').value.trim()
+              }
+            ],
+            operations: {
+              name: document.getElementById('opsName').value.trim(),
+              role: document.getElementById('opsRole').value.trim(),
+              sub: document.getElementById('opsSub').value.trim(),
+              ext: document.getElementById('opsExt').value.trim()
+            }
+          }
+        };
+      }
+
+      populateForm(loadPortalData());
+
+      function showError(msg) {
+        loginFeedback.className = 'form-feedback is-error';
+        loginFeedback.textContent = msg;
+      }
+
+      function syncUI(session) {
+        window.ggmAuthSession = session || null;
+        if (session && session.user) {
+          loginCard.classList.add('is-hidden');
+          adminWorkspace.classList.remove('is-hidden');
+          signedInEmail.textContent = 'Signed in as ' + (session.user.email || ADMIN_EMAIL);
+          populateForm(loadPortalData());
+        } else {
+          adminWorkspace.classList.add('is-hidden');
+          loginCard.classList.remove('is-hidden');
+        }
+      }
+
+      togglePasswordBtn.addEventListener('click', function () {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        togglePasswordBtn.textContent = isPassword ? 'Hide' : 'Show';
+      });
+
+      const hasSupabaseConfig =
+        Boolean(window.supabase) &&
+        SUPABASE_URL !== 'YOUR_SUPABASE_URL' &&
+        SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
+
+      const sb = hasSupabaseConfig
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+        : null;
+
+      if (sb) {
+        sb.auth.getSession().then(function (res) {
+          if (res && res.data) syncUI(res.data.session);
+        });
+
+        sb.auth.onAuthStateChange(function (_event, session) {
+          syncUI(session);
+        });
+      }
+
+      loginForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        if (!email || !password) {
+          showError('Please enter both your email and password.');
+          return;
+        }
+
+        if (!sb) {
+          showError('Supabase client failed to initialize.');
+          return;
+        }
+
+        loginSubmitBtn.disabled = true;
+        loginSubmitBtn.textContent = 'Signing In...';
+        loginFeedback.className = 'form-feedback';
+        loginFeedback.textContent = '';
+
+        try {
+          const { data, error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) {
+            showError(error.message || 'Sign in failed.');
+            return;
+          }
+          passwordInput.value = '';
+          passwordInput.type = 'password';
+          togglePasswordBtn.textContent = 'Show';
+          syncUI(data.session);
+        } catch (_err) {
+          showError('Unable to reach Supabase Auth.');
+        } finally {
+          loginSubmitBtn.disabled = false;
+          loginSubmitBtn.textContent = 'Sign In';
+        }
+      });
+
+      logoutBtn.addEventListener('click', async function () {
+        if (!sb) return;
+        logoutBtn.disabled = true;
+        try {
+          await sb.auth.signOut();
+          syncUI(null);
+        } finally {
+          logoutBtn.disabled = false;
+        }
+      });
+
+      editorForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const updated = readFormData();
+        savePortalData(updated);
+        editorFeedback.className = 'form-feedback is-ready';
+        editorFeedback.textContent = 'All section edits saved to browser storage (ggm_portal_data_v1).';
+      });
+
+      exportJsonBtn.addEventListener('click', function () {
+        const jsonText = JSON.stringify(readFormData(), null, 2);
+        editorFeedback.className = 'form-feedback is-ready';
+        editorFeedback.innerHTML =
+          '<strong>Exported Portal JSON:</strong><pre class="summary-preview">' + escapeHtml(jsonText) + '</pre>';
+      });
+
+      resetDefaultsBtn.addEventListener('click', function () {
+        const fresh = JSON.parse(JSON.stringify(defaultData));
+        savePortalData(fresh);
+        populateForm(fresh);
+        editorFeedback.className = 'form-feedback is-ready';
+        editorFeedback.textContent = 'Reset all four sections back to default values.';
+      });
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+    })();
+  </script>
+</body>
+</html>
