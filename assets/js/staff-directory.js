@@ -1,4 +1,7 @@
 (function () {
+  // Match the site's own primary button colors so the directory uses the school colors.
+  const pb = document.querySelector(".btn-primary");
+  if (pb) { const c = getComputedStyle(pb); const r = document.documentElement.style; r.setProperty("--sd-accent", c.backgroundColor); r.setProperty("--sd-on-accent", c.color); }
   const data = window.GGM_STAFF, cfg = window.GGM_FORM;
   const root = document.getElementById("staffDirectory");
   const dlg = document.getElementById("staffModal");
