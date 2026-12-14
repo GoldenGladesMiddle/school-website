@@ -10,13 +10,11 @@
   const full = p => [p.prefix, p.name].filter(Boolean).join(" ");
   const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 2 4.5 4.5"/></svg>';
   const label = p => full(p) || p.role;
+  const heads = {};
+  const fill = (box, url) => { const i = el("img"); i.alt = box.dataset.alt || ""; i.src = url; i.onerror = () => { box.innerHTML = ICON; }; box.replaceChildren(i); };
   const avatar = (p, cls) => {
-    const box = el("div", cls), ph = () => { box.innerHTML = ICON; };
-    if (p.robloxId) {
-      const i = el("img"); i.alt = label(p);
-      i.src = "https://www.roblox.com/headshot-thumbnail/image?userId=" + encodeURIComponent(p.robloxId) + "&width=150&height=150&format=png";
-      i.onerror = () => { i.remove(); ph(); }; box.append(i);
-    } else ph();
+    const box = el("div", cls); box.innerHTML = ICON; box.dataset.alt = label(p);
+    if (p.robloxId) { box.dataset.rid = p.robloxId; if (heads[p.robloxId]) fill(box, heads[p.robloxId]); }
     return box;
   };
 
@@ -34,6 +32,19 @@
     });
     sec.append(head, grid); root.append(sec);
   });
+
+  const ids = [...new Set(data.departments.flatMap(d => d.people).map(p => String(p.robloxId || "")).filter(Boolean))];
+  if (ids.length) (async () => {
+    for (const base of ["https://thumbnails.roblox.com", "https://thumbnails.roproxy.com"]) {
+      try {
+        const r = await fetch(base + "/v1/users/avatar-headshot?userIds=" + ids.join(",") + "&size=150x150&format=Png&isCircular=false");
+        if (!r.ok) continue;
+        ((await r.json()).data || []).forEach(x => { if (x.imageUrl) heads[x.targetId] = x.imageUrl; });
+        if (Object.keys(heads).length) break;
+      } catch (_) {}
+    }
+    document.querySelectorAll("[data-rid]").forEach(b => { if (heads[b.dataset.rid]) fill(b, heads[b.dataset.rid]); });
+  })();
 
   const form = dlg.querySelector("form"), status = dlg.querySelector(".sd-status"), send = form.querySelector("button[type=submit]");
   let current = null;
