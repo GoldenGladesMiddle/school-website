@@ -24,3 +24,4 @@
 .sd-modal button[disabled]{opacity:.6}
 .sd-hp{position:absolute;left:-9999px}.sd-status{min-height:1.2em;margin-top:10px;font-size:.9rem}.sd-ok{color:#15803d}.sd-err{color:#b91c1c}
 .sd-avatar svg{width:50%;height:50%;color:var(--sd-muted)}
+.sd-card-static{cursor:default}.sd-card-static:hover{border-color:var(--sd-border);box-shadow:none;transform:none}
