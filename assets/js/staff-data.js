@@ -3,9 +3,9 @@ window.GGM_STAFF = {
   // Departments show in this order. Add/remove/rename freely.
   departments: [
     { name: "Senior Leadership", people: [
-      { prefix: "Mr.",  name: "Staff Name", role: "School Director", room: "1102", ext: "2103", photo: "", discordId: "" },
-      { prefix: "Ms.",  name: "Staff Name", role: "Vice Director",   room: "1103", ext: "2104", photo: "", discordId: "" },
-      { prefix: "Dr.",  name: "Staff Name", role: "Dean of Students", room: "1104", ext: "2105", photo: "", discordId: "" }
+      { prefix: "Mr.",  name: "Kel Jordan", role: "School Director", room: "1102", ext: "2103", photo: "", discordId: "" },
+      { prefix: "Ms.",  name: "Kita Fever", role: "Vice Director",   room: "1103", ext: "2104", photo: "", discordId: "" },
+      { prefix: "Ms.",  name: "Niyla Redding", role: "Dean of Students", room: "1104", ext: "2105", photo: "", discordId: "" }
     ]},
     { name: "Instruction", people: [
       { prefix: "Ms.",  name: "Staff Name", role: "Teacher, Mathematics", room: "1315", ext: "2301", photo: "", discordId: "" },
