@@ -8,11 +8,15 @@
   if (!root || !dlg) return;
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const full = p => [p.prefix, p.name].filter(Boolean).join(" ");
-  const initials = p => p.name.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+  const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 2 4.5 4.5"/></svg>';
+  const label = p => full(p) || p.role;
   const avatar = (p, cls) => {
-    const box = el("div", cls);
-    if (p.photo) { const i = el("img"); i.src = p.photo; i.alt = full(p); i.onerror = () => { i.remove(); box.textContent = initials(p); }; box.append(i); }
-    else box.textContent = initials(p);
+    const box = el("div", cls), ph = () => { box.innerHTML = ICON; };
+    if (p.robloxId) {
+      const i = el("img"); i.alt = label(p);
+      i.src = "https://www.roblox.com/headshot-thumbnail/image?userId=" + encodeURIComponent(p.robloxId) + "&width=150&height=150&format=png";
+      i.onerror = () => { i.remove(); ph(); }; box.append(i);
+    } else ph();
     return box;
   };
 
@@ -22,7 +26,7 @@
     const grid = el("div", "sd-grid");
     d.people.forEach(p => {
       const card = el("button", "sd-card"); card.type = "button";
-      const info = el("div"); info.append(el("h3", null, full(p)), el("span", "sd-role", p.role));
+      const info = el("div"); if (full(p)) info.append(el("h3", null, full(p))); info.append(el("span", "sd-role", p.role));
       card.append(avatar(p, "sd-avatar"), info);
       card.addEventListener("click", () => open(p));
       grid.append(card);
@@ -35,11 +39,11 @@
 
   function open(p) {
     current = p; status.textContent = ""; status.className = "sd-status"; form.reset();
-    const slot = dlg.querySelector(".sd-profile"); slot.replaceChildren(avatar(p, "sd-avatar sd-avatar-lg"), el("h3", null, full(p)), el("span", "sd-role", p.role));
+    const slot = dlg.querySelector(".sd-profile"); slot.replaceChildren(avatar(p, "sd-avatar sd-avatar-lg")); if (full(p)) slot.append(el("h3", null, full(p))); slot.append(el("span", "sd-role", p.role));
     const pills = el("div", "sd-pills");
     pills.append(el("span", "sd-pill", "Room " + p.room), el("span", "sd-pill sd-pill-ext", "Ext. " + p.ext));
     slot.append(pills);
-    dlg.querySelector(".sd-to").textContent = "Send a message to " + full(p);
+    dlg.querySelector(".sd-to").textContent = "Send a message to " + label(p);
     dlg.showModal();
   }
   dlg.querySelector(".sd-close").addEventListener("click", () => dlg.close());
@@ -51,9 +55,9 @@
     send.disabled = true; status.className = "sd-status"; status.textContent = "Sending…";
     try {
       const res = await fetch(cfg.endpoint, { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...f, staffName: full(current), staffRole: current.role, room: current.room, ext: current.ext, discordId: current.discordId }) });
+        body: JSON.stringify({ ...f, staffName: label(current), staffRole: current.role, room: current.room, ext: current.ext, discordId: current.discordId }) });
       if (!res.ok) throw new Error();
-      status.className = "sd-status sd-ok"; status.textContent = "Sent! " + full(current) + " has been notified and will reach out.";
+      status.className = "sd-status sd-ok"; status.textContent = "Sent! " + label(current) + " has been notified and will reach out.";
       form.reset();
     } catch (_) { status.className = "sd-status sd-err"; status.textContent = "Couldn't send. Please try again in a moment."; }
     send.disabled = false;
