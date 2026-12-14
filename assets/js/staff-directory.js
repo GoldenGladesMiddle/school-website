@@ -25,10 +25,11 @@
     const head = el("div", "sd-head"); head.append(el("h2", null, d.name), el("span", null, d.people.length + " staff"));
     const grid = el("div", "sd-grid");
     d.people.forEach(p => {
-      const card = el("button", "sd-card"); card.type = "button";
+      const named = !!full(p);
+      const card = el(named ? "button" : "div", named ? "sd-card" : "sd-card sd-card-static"); if (named) card.type = "button";
       const info = el("div"); if (full(p)) info.append(el("h3", null, full(p))); info.append(el("span", "sd-role", p.role));
       card.append(avatar(p, "sd-avatar"), info);
-      card.addEventListener("click", () => open(p));
+      if (named) card.addEventListener("click", () => open(p));
       grid.append(card);
     });
     sec.append(head, grid); root.append(sec);
