@@ -1,5 +1,5 @@
 /* Map these to your brand colors from assets/css/style.css (or leave the var() fallbacks). */
-:root{--sd-accent:var(--primary,#8a1c1c);--sd-ink:var(--text,#0f172a);--sd-muted:#64748b;--sd-card:#fff;--sd-bg:#f1f5f9;--sd-border:#e2e8f0}
+:root{--sd-accent:#1e293b;--sd-on-accent:#fff;--sd-ink:var(--text,#0f172a);--sd-muted:#64748b;--sd-card:#fff;--sd-bg:#f1f5f9;--sd-border:#e2e8f0}
 .sd-group{margin-bottom:40px}
 .sd-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--sd-border);padding-bottom:10px;margin-bottom:16px}
 .sd-head h2{margin:0;font-size:1.4rem}.sd-head span{color:var(--sd-muted);font-size:.85rem;font-weight:600}
@@ -15,11 +15,11 @@
 .sd-profile{text-align:center;margin-bottom:16px}.sd-profile h3{margin:0}
 .sd-pills{display:flex;gap:8px;justify-content:center;margin-top:10px}
 .sd-pill{background:var(--sd-bg);border:1px solid var(--sd-border);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600}
-.sd-pill-ext{background:var(--sd-accent);border-color:var(--sd-accent);color:#fff}
+.sd-pill-ext{background:var(--sd-accent);border-color:var(--sd-accent);color:var(--sd-on-accent)}
 .sd-to{font-weight:700;margin:0 0 10px}
 .sd-modal label{display:block;font-weight:600;font-size:.88rem;margin-bottom:10px}
 .sd-modal input,.sd-modal textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px 10px;border:1px solid var(--sd-border);border-radius:8px;font:inherit}
 .sd-modal textarea{min-height:110px;resize:vertical}
-.sd-modal button[type=submit]{width:100%;padding:12px;border:0;border-radius:10px;background:var(--sd-accent);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.sd-modal button[type=submit]{width:100%;padding:12px;border:0;border-radius:10px;background:var(--sd-accent);color:var(--sd-on-accent);font:inherit;font-weight:700;cursor:pointer}
 .sd-modal button[disabled]{opacity:.6}
 .sd-hp{position:absolute;left:-9999px}.sd-status{min-height:1.2em;margin-top:10px;font-size:.9rem}.sd-ok{color:#15803d}.sd-err{color:#b91c1c}
