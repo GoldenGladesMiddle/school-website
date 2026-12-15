@@ -1,8 +1,8 @@
 /* Golden Glades Middle - Management area (sign in + dashboard) */
 :root {
-  --mgmt-bg: #000616;
-  --mgmt-maroon: #800000;
-  --mgmt-maroon-dark: #650000;
+  --mgmt-bg: #0b0f17;
+  --mgmt-primary: #102a4c;
+  --mgmt-primary-dark: #0a1628;
   --mgmt-ink: #0b1220;
   --mgmt-muted: #64748b;
   --mgmt-line: #cbd5e1;
@@ -36,7 +36,7 @@ body.mgmt {
   padding: 36px;
 }
 
-.mgmt-shield { width: 30px; height: 30px; color: var(--mgmt-maroon); display: block; margin-bottom: 22px; }
+.mgmt-shield { width: 30px; height: 30px; color: var(--mgmt-primary); display: block; margin-bottom: 22px; }
 
 .mgmt-card h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; color: var(--mgmt-ink); }
 .mgmt-card .mgmt-sub { margin-top: 12px; font-size: 0.92rem; color: var(--mgmt-muted); }
@@ -55,10 +55,10 @@ body.mgmt {
   color: var(--mgmt-ink);
   background: #fff;
 }
-.mgmt-field input:focus { outline: 2px solid var(--mgmt-maroon); outline-offset: -1px; border-color: var(--mgmt-maroon); }
+.mgmt-field input:focus { outline: 2px solid var(--mgmt-primary); outline-offset: -1px; border-color: var(--mgmt-primary); }
 
 .mgmt-remember { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
-.mgmt-remember input { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--mgmt-maroon); flex: none; }
+.mgmt-remember input { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--mgmt-primary); flex: none; }
 .mgmt-remember strong { display: block; font-size: 0.88rem; font-weight: 600; color: #1e293b; }
 .mgmt-remember span { display: block; font-size: 0.76rem; color: var(--mgmt-muted); }
 
@@ -70,7 +70,7 @@ body.mgmt {
   height: 48px;
   padding: 0 20px;
   border: 0;
-  background: var(--mgmt-maroon);
+  background: var(--mgmt-primary);
   color: #fff;
   font: inherit;
   font-size: 0.95rem;
@@ -78,7 +78,7 @@ body.mgmt {
   cursor: pointer;
   text-decoration: none;
 }
-.mgmt-btn:hover { background: var(--mgmt-maroon-dark); }
+.mgmt-btn:hover { background: var(--mgmt-primary-dark); }
 .mgmt-btn:disabled { opacity: 0.65; cursor: not-allowed; }
 .mgmt-btn.full { width: 100%; }
 .mgmt-btn.ghost { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); height: 40px; }
@@ -95,7 +95,7 @@ body.mgmt {
 .mgmt-error.show { display: block; }
 
 .mgmt-back { display: block; margin-top: 18px; text-align: center; font-size: 0.8rem; color: var(--mgmt-muted); text-decoration: none; }
-.mgmt-back:hover { color: var(--mgmt-maroon); }
+.mgmt-back:hover { color: var(--mgmt-primary); }
 
 /* ---------- Dashboard ---------- */
 .mgmt-hidden { display: none !important; }
@@ -127,7 +127,7 @@ body.mgmt {
   padding: 9px 14px; border: 1px solid var(--mgmt-line); color: var(--mgmt-ink);
   text-decoration: none; font-size: 0.88rem; font-weight: 600;
 }
-.mgmt-links a:hover { border-color: var(--mgmt-maroon); color: var(--mgmt-maroon); }
+.mgmt-links a:hover { border-color: var(--mgmt-primary); color: var(--mgmt-primary); }
 
 .mgmt-loading { min-height: 100vh; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 0.9rem; }
 
