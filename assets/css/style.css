@@ -653,70 +653,8 @@ a {
   align-items: start;
 }
 
-/* Admin Page */
-.admin-stack,
-.admin-dashboard {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
 .is-hidden {
   display: none !important;
-}
-
-.password-input-wrap {
-  display: flex;
-  gap: 8px;
-  align-items: stretch;
-}
-
-.password-input-wrap input {
-  flex: 1;
-}
-
-.password-toggle {
-  white-space: nowrap;
-}
-
-.admin-auth-note {
-  margin-top: 18px;
-  background-color: #f8fafc;
-  border: 1px solid var(--border-color);
-  border-left: 4px solid var(--navy-primary);
-  border-radius: 8px;
-  padding: 13px 16px;
-  font-size: 0.88rem;
-  color: var(--text-muted);
-}
-
-.admin-auth-note strong {
-  color: var(--navy-dark);
-}
-
-.admin-auth-note code {
-  background-color: var(--white);
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  padding: 1px 6px;
-  font-size: 0.84rem;
-  color: var(--navy-dark);
-}
-
-.admin-session-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.admin-session-sub {
-  margin-top: 4px;
-  margin-bottom: 0 !important;
-  font-size: 0.9rem !important;
-  color: var(--navy-accent) !important;
-  font-weight: 600;
 }
 
 /* Contact Page */
