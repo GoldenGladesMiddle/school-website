@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Management Sign In | Golden Glades Middle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/management.css" />
+</head>
+<body class="mgmt">
+  <main class="mgmt-login-wrap">
+    <section class="mgmt-card" aria-labelledby="mgmtTitle">
+      <svg class="mgmt-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+      </svg>
+
+      <h1 id="mgmtTitle">Management sign in</h1>
+      <p class="mgmt-sub">Use your assigned owner or administrator account.</p>
+
+      <form class="mgmt-form" id="mgmtLoginForm" novalidate>
+        <div class="mgmt-field">
+          <label for="mgmtUsername">Username</label>
+          <input type="text" id="mgmtUsername" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+        </div>
+
+        <div class="mgmt-field">
+          <label for="mgmtPassword">Password</label>
+          <input type="password" id="mgmtPassword" name="password" autocomplete="current-password" required />
+        </div>
+
+        <label class="mgmt-remember" for="mgmtRemember">
+          <input type="checkbox" id="mgmtRemember" checked />
+          <div>
+            <strong>Remember me</strong>
+            <span>Keep this browser signed in for 30 days</span>
+          </div>
+        </label>
+
+        <div class="mgmt-error" id="mgmtError" role="alert" aria-live="polite"></div>
+
+        <button type="submit" class="mgmt-btn full" id="mgmtSubmit">
+          <svg class="mgmt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4" />
+            <path d="m21 2-9.6 9.6" />
+            <circle cx="7.5" cy="15.5" r="5.5" />
+          </svg>
+          <span id="mgmtSubmitLabel">Sign in</span>
+        </button>
+      </form>
+
+      <a class="mgmt-back" href="../index.html">&larr; Back to school website</a>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/management-auth.js"></script>
+  <script>
+    (function () {
+      var auth = window.GGMManagement;
+      var form = document.getElementById('mgmtLoginForm');
+      var errorBox = document.getElementById('mgmtError');
+      var submit = document.getElementById('mgmtSubmit');
+      var label = document.getElementById('mgmtSubmitLabel');
+
+      var MESSAGES = {
+        invalid: 'Incorrect username or password.',
+        'no-access': 'This account does not have management access.',
+        unavailable: 'Sign in is temporarily unavailable. Please try again shortly.',
+        empty: 'Enter your username and password.'
+      };
+
+      function showError(key) {
+        errorBox.textContent = MESSAGES[key] || MESSAGES.unavailable;
+        errorBox.classList.add('show');
+      }
+
+      // Already signed in with access? Skip the form.
+      if (auth && auth.client) {
+        auth.getAccess().then(function (r) {
+          if (r.session) window.location.replace('dashboard.html');
+        });
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        errorBox.classList.remove('show');
+
+        var username = document.getElementById('mgmtUsername').value.trim();
+        var password = document.getElementById('mgmtPassword').value;
+        var remember = document.getElementById('mgmtRemember').checked;
+
+        if (!username || !password) { showError('empty'); return; }
+        if (!auth || !auth.client) { showError('unavailable'); return; }
+
+        submit.disabled = true;
+        label.textContent = 'Signing in...';
+        try {
+          await auth.signIn(username, password, remember);
+          window.location.replace('dashboard.html');
+        } catch (err) {
+          showError(err && MESSAGES[err.message] ? err.message : 'unavailable');
+          document.getElementById('mgmtPassword').value = '';
+        } finally {
+          submit.disabled = false;
+          label.textContent = 'Sign in';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
