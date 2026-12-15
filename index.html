@@ -293,7 +293,6 @@
       </div>
       <div class="hero-actions">
         <a href="about/mission-vision.html" class="btn btn-primary">Mission &amp; Vision</a>
-        <a href="admin.html" class="btn btn-outline" id="adminPortalCta">Admin Portal</a>
       </div>
     </div>
   </section>
@@ -386,7 +385,6 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     (function () {
       const SUPABASE_URL = 'https://coltxjqtvppnbdcggmdh.supabase.co';
@@ -427,7 +425,6 @@
   <script>
     (function () {
       try {
-        const raw = localStorage.getItem('ggm_portal_data_v1');
         if (!raw) return;
         const data = JSON.parse(raw);
 
@@ -460,6 +457,6 @@
         }
       } catch (_err) {}
     })();
-  </script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
