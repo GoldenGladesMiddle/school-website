@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Management | Golden Glades Middle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/management.css" />
+</head>
+<body class="mgmt">
+  <div class="mgmt-loading" id="mgmtLoading">Checking your session&hellip;</div>
+
+  <div id="mgmtApp" class="mgmt-hidden">
+    <header class="mgmt-topbar">
+      <div class="mgmt-brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+        </svg>
+        <div>Golden Glades Middle<small>Website management</small></div>
+      </div>
+      <div class="mgmt-top-actions">
+        <a class="mgmt-btn ghost" href="../index.html">View site</a>
+        <button type="button" class="mgmt-btn ghost" id="mgmtSignOut">Sign out</button>
+      </div>
+    </header>
+
+    <main class="mgmt-main">
+      <section class="mgmt-panel">
+        <h2>Welcome back</h2>
+        <p>You are signed in to the management area.</p>
+        <dl class="mgmt-meta">
+          <div><dt>Signed in as</dt><dd id="mgmtEmail">&mdash;</dd></div>
+          <div><dt>Role</dt><dd id="mgmtRole">&mdash;</dd></div>
+          <div><dt>Session</dt><dd id="mgmtSession">&mdash;</dd></div>
+        </dl>
+      </section>
+
+      <section class="mgmt-panel">
+        <h2>Site shortcuts</h2>
+        <p>Jump to pages you manage.</p>
+        <div class="mgmt-links">
+          <a href="../index.html">Home</a>
+          <a href="../about/directors-message.html">Director's Message</a>
+          <a href="../about/senior-leadership.html">Senior Leadership</a>
+          <a href="../about/staff-directory.html">Staff Directory</a>
+          <a href="../academics/academic-calendar.html">Academic Calendar</a>
+          <a href="../contact.html">Contact</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/management-auth.js"></script>
+  <script>
+    (function () {
+      var auth = window.GGMManagement;
+
+      function toLogin() { window.location.replace('login.html'); }
+      if (!auth || !auth.client) { toLogin(); return; }
+
+      auth.getAccess().then(function (r) {
+        if (!r.session) { toLogin(); return; }
+
+        var user = r.session.user;
+        var role = auth.roleOf(user);
+        document.getElementById('mgmtEmail').textContent = user.email || 'Unknown';
+        document.getElementById('mgmtRole').textContent = role.charAt(0).toUpperCase() + role.slice(1);
+        document.getElementById('mgmtSession').textContent = auth.isRemembered()
+          ? 'Remembered on this browser (' + auth.rememberDays + ' days)'
+          : 'This browser session only';
+
+        document.getElementById('mgmtLoading').classList.add('mgmt-hidden');
+        document.getElementById('mgmtApp').classList.remove('mgmt-hidden');
+      }).catch(toLogin);
+
+      auth.client.auth.onAuthStateChange(function (event) {
+        if (event === 'SIGNED_OUT') toLogin();
+      });
+
+      document.getElementById('mgmtSignOut').addEventListener('click', function () {
+        auth.signOut().then(toLogin);
+      });
+    })();
+  </script>
+</body>
+</html>
