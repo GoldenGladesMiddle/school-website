@@ -66,7 +66,10 @@
       var label = document.getElementById('mgmtSubmitLabel');
 
       var MESSAGES = {
-        invalid: 'Incorrect username or password.',
+        invalid: 'Incorrect username or password. If your account uses a different email, type the full email address instead.',
+        unconfirmed: 'This account\'s email has not been confirmed in Supabase yet.',
+        config: 'The Supabase API key on this site is invalid.',
+        rate: 'Too many attempts. Please wait a minute and try again.',
         'no-access': 'This account does not have management access.',
         unavailable: 'Sign in is temporarily unavailable. Please try again shortly.',
         empty: 'Enter your username and password.'
