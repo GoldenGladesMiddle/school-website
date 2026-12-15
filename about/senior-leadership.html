@@ -138,8 +138,9 @@
         <div class="leadership-grid">
           <!-- Vice Director -->
           <article class="leader-card">
-            <div class="leader-portrait">
-              <img src="../assets/images/ms-k-fever.png" alt="Ms. K. Fever — Vice Director" />
+            <div class="leader-portrait leader-portrait-empty">
+              <img data-roblox-id="1883081690" alt="Ms. K. Fever — Vice Director" style="display: none;" />
+              <span class="portrait-placeholder-label">Loading Portrait...</span>
             </div>
             <div class="leader-meta">
               <h2>MS. K. FEVER</h2>
@@ -149,8 +150,9 @@
 
           <!-- Director -->
           <article class="leader-card">
-            <div class="leader-portrait">
-              <img src="../assets/images/mr-k-jordan.png" alt="Mr. K. Jordan — Director" />
+            <div class="leader-portrait leader-portrait-empty">
+              <img data-roblox-id="665476130" alt="Mr. K. Jordan — Director" style="display: none;" />
+              <span class="portrait-placeholder-label">Loading Portrait...</span>
             </div>
             <div class="leader-meta">
               <h2>MR. K. JORDAN</h2>
@@ -158,11 +160,11 @@
             </div>
           </article>
 
-          <!-- Dean of Students (formerly Head Administrator) -->
+          <!-- Dean of Students -->
           <article class="leader-card">
             <div class="leader-portrait leader-portrait-empty">
-              <img src="../assets/images/ms-n-redding.png" alt="Ms. T. Redding — Dean of Students" onerror="this.style.display='none'; this.parentElement.classList.add('is-placeholder');" />
-              <span class="portrait-placeholder-label">Portrait Coming Soon</span>
+              <img data-roblox-id="1169208564" alt="Ms. T. Redding — Dean of Students" style="display: none;" />
+              <span class="portrait-placeholder-label">Loading Portrait...</span>
             </div>
             <div class="leader-meta">
               <h2>MS. T. REDDING</h2>
@@ -296,5 +298,51 @@
   </footer>
 
   <script src="../assets/js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const avatarImages = document.querySelectorAll("img[data-roblox-id]");
+      const userIds = Array.from(avatarImages)
+        .map(img => img.getAttribute("data-roblox-id"))
+        .filter(id => id && !isNaN(id));
+
+      if (userIds.length === 0) return;
+
+      // Change 'avatar-bust' to 'avatar-headshot' if you prefer a tighter face crop
+      const endpoint = `https://thumbnails.roproxy.com/v1/users/avatar-bust?userIds=${userIds.join(",")}&size=420x420&format=Png&isCircular=false`;
+
+      try {
+        const response = await fetch(endpoint);
+        const result = await response.json();
+
+        if (result.data) {
+          result.data.forEach(item => {
+            const img = document.querySelector(`img[data-roblox-id="${item.targetId}"]`);
+            if (!img) return;
+
+            const container = img.parentElement;
+            const label = container.querySelector(".portrait-placeholder-label");
+
+            if (item.state === "Completed" && item.imageUrl) {
+              img.src = item.imageUrl;
+              img.style.display = "block";
+              container.classList.remove("leader-portrait-empty", "is-placeholder");
+              if (label) label.remove();
+            } else {
+              container.classList.add("is-placeholder");
+              if (label) label.textContent = "Portrait Unavailable";
+            }
+          });
+        }
+      } catch (error) {
+        console.error("Failed to fetch Roblox portraits:", error);
+        avatarImages.forEach(img => {
+          const container = img.parentElement;
+          const label = container.querySelector(".portrait-placeholder-label");
+          container.classList.add("is-placeholder");
+          if (label) label.textContent = "Portrait Unavailable";
+        });
+      }
+    });
+  </script>
 </body>
 </html>
