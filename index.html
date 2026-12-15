@@ -380,83 +380,12 @@
         <a href="https://docs.google.com/document/d/1UvOKwymqV5i3fBzDtLjrgxXT3MfwiosctMSl56BvK5A/edit?usp=drivesdk" target="_blank" rel="noopener">Code of Conduct &amp; Handbook</a>
         <span>&bull;</span>
         <a href="contact.html">Contact Us</a>
+        <span>&bull;</span>
+        <a href="management/login.html">Management</a>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/main.js"></script>
-  <script>
-    (function () {
-      const SUPABASE_URL = 'https://coltxjqtvppnbdcggmdh.supabase.co';
-      const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNvbHR4anF0dnBwbmJkY2dnbWRoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA5ODAyOTksImV4cCI6MjEwNjU1NjI5OX0.2KYPor5i0UlWlRjlOfcIb0g_KTqewvoVHabxPhU3fzw';
-      const adminCta = document.getElementById('adminPortalCta');
-
-      if (
-        !window.supabase ||
-        SUPABASE_URL !== 'https://coltxjqtvppnbdcggmdh.supabase.co' ||
-        SUPABASE_ANON_KEY !== 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNvbHR4anF0dnBwbmJkY2dnbWRoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA5ODAyOTksImV4cCI6MjEwNjU1NjI5OX0.2KYPor5i0UlWlRjlOfcIb0g_KTqewvoVHabxPhU3fzw'
-      ) {
-        return;
-      }
-
-      const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-      function syncAuthUI(session) {
-        window.ggmAuthSession = session || null;
-        if (!adminCta) return;
-        if (session && session.user && session.user.email) {
-          adminCta.textContent = 'Admin Portal (' + session.user.email + ')';
-        } else {
-          adminCta.textContent = 'Admin Portal';
-        }
-      }
-
-      sb.auth.getSession().then(function (result) {
-        if (result && result.data) {
-          syncAuthUI(result.data.session);
-        }
-      });
-
-      sb.auth.onAuthStateChange(function (_event, session) {
-        syncAuthUI(session);
-      });
-    })();
-  </script>
-  <script>
-    (function () {
-      try {
-        if (!raw) return;
-        const data = JSON.parse(raw);
-
-        if (Array.isArray(data.announcements)) {
-          data.announcements.forEach(function (item, idx) {
-            const card = document.querySelector('[data-ggm-news="' + idx + '"]');
-            if (!card || !item) return;
-            const dateEl = card.querySelector('[data-ggm-news-date]');
-            const titleEl = card.querySelector('[data-ggm-news-title]');
-            const bodyEl = card.querySelector('[data-ggm-news-body]');
-            if (dateEl && item.date) dateEl.textContent = item.date;
-            if (titleEl && item.title) titleEl.textContent = item.title;
-            if (bodyEl && item.body) bodyEl.textContent = item.body;
-          });
-        }
-
-        if (Array.isArray(data.events)) {
-          data.events.forEach(function (ev, idx) {
-            const row = document.querySelector('[data-ggm-event="' + idx + '"]');
-            if (!row || !ev) return;
-            const monthEl = row.querySelector('[data-ggm-event-month]');
-            const dayEl = row.querySelector('[data-ggm-event-day]');
-            const titleEl = row.querySelector('[data-ggm-event-title]');
-            const metaEl = row.querySelector('[data-ggm-event-meta]');
-            if (monthEl && ev.month) monthEl.textContent = ev.month;
-            if (dayEl && ev.day) dayEl.textContent = ev.day;
-            if (titleEl && ev.title) titleEl.textContent = ev.title;
-            if (metaEl && ev.meta) metaEl.textContent = ev.meta;
-          });
-        }
-      } catch (_err) {}
-    })();
   <script src="assets/js/main.js"></script>
 </body>
 </html>
