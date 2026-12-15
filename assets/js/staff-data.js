@@ -5,7 +5,7 @@ window.GGM_STAFF = {
     { name: "Senior Leadership", people: [
       { prefix: "Mr.", name: "Kel Jordan",    role: "School Director",      room: "1102", ext: "2103", robloxId: "665476130", discordId: "869006861305806879" },
       { prefix: "Ms.", name: "Kita Fever",    role: "Vice Director",        room: "1103", ext: "2104", robloxId: "1883081690", discordId: "1236494231145549886" },
-      { prefix: "Ms.", name: "Niyla Redding", role: "Dean of Students",     room: "1104", ext: "2105", robloxId: "1169208564", discordId: "" },
+      { prefix: "Ms.", name: "Tati Redding", role: "Dean of Students",     room: "1104", ext: "2105", robloxId: "1169208564", discordId: "" },
       { prefix: "",    name: "",              role: "Campus Administrator", room: "1105", ext: "2106", robloxId: "", discordId: "" },
       { prefix: "",    name: "",              role: "Campus Administrator", room: "1106", ext: "2107", robloxId: "", discordId: "" },
       { prefix: "",    name: "",              role: "Campus Administrator", room: "1107", ext: "2108", robloxId: "", discordId: "" }
