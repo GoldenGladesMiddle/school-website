@@ -57,6 +57,7 @@
   function toEmail(username) {
     var value = String(username || '').trim();
     if (!value) return '';
+    value = value.toLowerCase();
     return value.indexOf('@') !== -1 ? value : value + '@' + EMAIL_DOMAIN;
   }
 
@@ -87,8 +88,17 @@
     } catch (e) {}
 
     var result = await client.auth.signInWithPassword({ email: toEmail(username), password: password });
-    if (result.error || !result.data || !result.data.session) {
-      throw new Error('invalid');
+    if (result.error) {
+      console.error('[Management sign-in]', result.error);
+      var msg = String(result.error.message || '').toLowerCase();
+      if (msg.indexOf('invalid login credentials') !== -1) throw new Error('invalid');
+      if (msg.indexOf('email not confirmed') !== -1) throw new Error('unconfirmed');
+      if (msg.indexOf('api key') !== -1) throw new Error('config');
+      if (result.error.status === 429 || msg.indexOf('rate limit') !== -1) throw new Error('rate');
+      throw new Error('unavailable');
+    }
+    if (!result.data || !result.data.session) {
+      throw new Error('unavailable');
     }
     if (!hasAccess(result.data.user)) {
       await client.auth.signOut();
