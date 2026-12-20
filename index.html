@@ -118,8 +118,23 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
+  <!-- Hero Section with Rotating Slideshow -->
+  <section class="hero hero--carousel" aria-label="Campus showcase">
+    <div class="hero-slides" id="heroSlides">
+      <div class="hero-slide is-active" style="background-image: url('assets/images/hero-campus.jpg');" data-caption="Main Campus Courtyard"></div>
+      <div class="hero-slide" style="background-image: url('assets/images/hero-auditorium.jpg');" data-caption="Performing Arts Auditorium"></div>
+      <div class="hero-slide" style="background-image: url('assets/images/hero-labs.jpg');" data-caption="Academics &amp; Computer Labs"></div>
+    </div>
+
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <!-- Optional Right-Edge Floating Quick Rail -->
+    <div class="hero-rail" aria-label="Quick campus shortcuts">
+      <a href="about/staff-directory.html" class="hero-rail-btn" title="Staff Directory" aria-label="Staff Directory">👥</a>
+      <a href="students/code-of-conduct.html" class="hero-rail-btn" title="Code of Conduct" aria-label="Code of Conduct">📄</a>
+      <a href="contact.html" class="hero-rail-btn" title="Contact Us" aria-label="Contact Us">✉️</a>
+    </div>
+
     <div class="container hero-grid">
       <div class="hero-content">
         <span class="eyebrow">Home of the Panthers &bull; Grades 5–8 &amp; SPED</span>
@@ -164,6 +179,13 @@
           </li>
         </ul>
       </div>
+    </div>
+
+    <!-- Bottom-Right Slideshow Controls -->
+    <div class="hero-controls" role="group" aria-label="Slideshow controls">
+      <button type="button" class="hero-control-btn" id="heroPause" aria-label="Pause slideshow" aria-pressed="false">II</button>
+      <button type="button" class="hero-control-btn" id="heroPrev" aria-label="Previous slide">&lsaquo;</button>
+      <button type="button" class="hero-control-btn" id="heroNext" aria-label="Next slide">&rsaquo;</button>
     </div>
   </section>
 
