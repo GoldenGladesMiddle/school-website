@@ -48,4 +48,58 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   });
+
+  // Hero Rotating Slideshow
+  const carousel = document.querySelector('.hero--carousel');
+  if (carousel) {
+    const slides = Array.from(carousel.querySelectorAll('.hero-slide'));
+    const pauseBtn = document.getElementById('heroPause');
+    const prevBtn = document.getElementById('heroPrev');
+    const nextBtn = document.getElementById('heroNext');
+
+    if (slides.length > 0) {
+      let currentIndex = slides.findIndex((slide) => slide.classList.contains('is-active'));
+      if (currentIndex < 0) currentIndex = 0;
+
+      let isPaused = false;
+      const intervalMs = 5500;
+
+      const setSlide = (nextIndex) => {
+        currentIndex = (nextIndex + slides.length) % slides.length;
+        slides.forEach((slide, idx) => {
+          slide.classList.toggle('is-active', idx === currentIndex);
+        });
+      };
+
+      const syncPauseButton = () => {
+        if (!pauseBtn) return;
+        pauseBtn.textContent = isPaused ? '▶' : 'II';
+        pauseBtn.setAttribute('aria-pressed', String(isPaused));
+        pauseBtn.setAttribute('aria-label', isPaused ? 'Play slideshow' : 'Pause slideshow');
+      };
+
+      const timer = window.setInterval(() => {
+        if (!isPaused && !document.hidden) {
+          setSlide(currentIndex + 1);
+        }
+      }, intervalMs);
+
+      pauseBtn?.addEventListener('click', () => {
+        isPaused = !isPaused;
+        syncPauseButton();
+      });
+
+      prevBtn?.addEventListener('click', () => {
+        setSlide(currentIndex - 1);
+      });
+
+      nextBtn?.addEventListener('click', () => {
+        setSlide(currentIndex + 1);
+      });
+
+      window.addEventListener('beforeunload', () => {
+        window.clearInterval(timer);
+      });
+    }
+  }
 });
