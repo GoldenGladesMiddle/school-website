@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Attendance | Golden Glades Middle</title>
+  <title>Attendance Policy | Golden Glades Middle</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -11,11 +11,11 @@
 </head>
 <body>
 
-  <!-- Top Announcement Banner -->
-  <div class="top-banner">
+  <!-- Top Announcement & Alert Banner -->
+  <div class="top-banner" role="region" aria-label="Campus alerts">
     <div class="container banner-inner">
-      <span><strong>Now Hiring:</strong> Join the Golden Glades Middle team for the upcoming term.</span>
-      <a href="https://careers.goldengladesms.org" target="_blank" rel="noopener">Apply via Careers &rarr;</a>
+      <span><strong>Schedule Alert:</strong> Standard A/B/S rotation active &bull; Doors &amp; check-in open at 5:55 PM EST.</span>
+      <a href="https://careers.goldengladesms.org" target="_blank" rel="noopener">Now Hiring &rarr;</a>
     </div>
   </div>
 
@@ -32,17 +32,17 @@
 
       <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">&#9776;</button>
 
-      <nav class="nav-links" id="navLinks">
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
         <a href="../index.html">Home</a>
 
         <!-- About Dropdown -->
         <div class="nav-item">
           <button class="dropdown-trigger" type="button">About &#9662;</button>
           <ul class="dropdown-menu">
-            <li><a href="../about/directors-message.html">Director's Message</a></li>
-            <li><a href="../about/senior-leadership.html">Senior Leadership</a></li>
-            <li><a href="../about/block-schedule.html">Block Schedule</a></li>
             <li><a href="../about/staff-directory.html">Staff Directory</a></li>
+            <li><a href="../about/senior-leadership.html">Senior Leadership</a></li>
+            <li><a href="../about/directors-message.html">Director's Message</a></li>
+            <li><a href="../about/block-schedule.html">Block Schedule</a></li>
             <li><a href="../about/our-school.html">Our School</a></li>
             <li><a href="../about/mission-vision.html">Mission and Vision</a></li>
           </ul>
@@ -56,10 +56,14 @@
               <a href="../academics/courses.html">Courses &amp; Subjects &rsaquo;</a>
               <ul class="sub-menu">
                 <li><a href="../academics/courses/art.html">Art</a></li>
+                <li><a href="../academics/courses/computer-science.html">Computer Science</a></li>
                 <li><a href="../academics/courses/culinary-arts.html">Culinary Arts</a></li>
                 <li><a href="../academics/courses/english.html">English</a></li>
                 <li><a href="../academics/courses/gym.html">Gym</a></li>
+                <li><a href="../academics/courses/health-wellness.html">Health &amp; Wellness</a></li>
                 <li><a href="../academics/courses/history.html">History</a></li>
+                <li><a href="../academics/courses/mathematics.html">Mathematics</a></li>
+                <li><a href="../academics/courses/music.html">Music</a></li>
                 <li><a href="../academics/courses/science.html">Science</a></li>
                 <li><a href="../academics/courses/speech-debate.html">Speech &amp; Debate</a></li>
                 <li><a href="../academics/courses/theatre.html">Theatre</a></li>
@@ -82,39 +86,40 @@
 
         <!-- Students Dropdown -->
         <div class="nav-item">
-          <button class="dropdown-trigger active" type="button">Students &#9662;</button>
+          <button class="dropdown-trigger" type="button">Students &#9662;</button>
           <ul class="dropdown-menu">
-            <li><a href="activities-clubs.html">Activities &amp; Clubs</a></li>
-            <li><a href="athletics.html">Athletics</a></li>
-            <li><a href="attendance.html" class="active">Attendance</a></li>
-            <li><a href="code-of-conduct.html">Code of Student Conduct</a></li>
-            <li><a href="mental-health.html">Mental Health Resources</a></li>
+            <li><a href="../students/activities-clubs.html">Activities &amp; Clubs</a></li>
+            <li><a href="../students/athletics.html">Athletics</a></li>
+            <li><a href="../students/attendance.html" class="active">Attendance</a></li>
+            <li><a href="../students/code-of-conduct.html">Code of Student Conduct</a></li>
+            <li><a href="../students/mental-health.html">Mental Health Resources</a></li>
           </ul>
         </div>
 
-        <!-- Staff Dropdown (External Redirect Links) -->
+        <!-- Staff Dropdown -->
         <div class="nav-item">
           <button class="dropdown-trigger" type="button">Staff &#9662;</button>
           <ul class="dropdown-menu">
+            <li><a href="../about/staff-directory.html">Staff Directory</a></li>
+            <li>
+              <a href="https://staff.goldengladesms.org" target="_blank" rel="noopener">
+                Staff Portal (Evalyn) &nearr;
+              </a>
+            </li>
             <li>
               <a href="https://careers.goldengladesms.org" target="_blank" rel="noopener">
                 Careers &nearr;
               </a>
             </li>
-            <li>
-              <a href="https://staffdocs.goldengladesms.org" target="_blank" rel="noopener">
-                Staff Handbook &nearr;
-              </a>
-            </li>
           </ul>
         </div>
 
-        <a href="../contact.html" class="btn btn-primary">Contact Us</a>
+        <a href="../contact.html" class="btn btn-primary">Contact Main Office</a>
       </nav>
     </div>
   </header>
 
-  <!-- Subpage Hero -->
+  <!-- Page Hero Header -->
   <section class="page-hero">
     <div class="container">
       <div class="breadcrumb">
@@ -124,124 +129,125 @@
         <span>/</span>
         <span>Attendance</span>
       </div>
-      <h1>Attendance</h1>
-      <p>Punctuality standards, A / B / S rotating schedules, late pass rules, AFK protocol, and tardy consequences.</p>
+      <h1>Attendance Policy</h1>
+      <p>
+        Consistent attendance builds accountability, protects instructional time, and keeps 5th–8th Grade and SPED students aligned across every campus session.
+      </p>
     </div>
   </section>
 
   <!-- Main Content -->
-  <section class="page-content">
+  <main class="page-content">
     <div class="container subpage-grid">
-
-      <!-- Attendance Stack -->
       <div class="attendance-stack">
 
-        <!-- Attendance Overview -->
-        <article class="content-card">
-          <span class="section-tag">Attendance, Bell Schedule &amp; Punctuality</span>
-          <h2>Attendance Overview</h2>
-          <p>
-            Punctuality and active participation are fundamental requirements at Golden Glades Middle School. Arriving promptly at designated classrooms, assemblies, and school-wide functions ensures that instructional roleplay proceeds without interruption.
-          </p>
-          <p>
-            Classroom instructors verify and log daily student attendance within the in-game LMS roster within the first three minutes of each instructional period, while the Dean of Students conducts periodic reviews of attendance, tardiness, and unauthorized departures.
-          </p>
-        </article>
-
-        <!-- Rotating Bell Schedule Overview -->
-        <article class="content-card">
-          <span class="section-tag">A / B / S Schedule</span>
-          <h2>In-Game Session &amp; Block Bell Schedule</h2>
-          <p>
-            Golden Glades Middle operates on a rotating three-schedule block system (A / Odd Day, B / Even Day, and S / All Classes Day) serving 5th–8th Grade and SPED scholars. Students must check their assigned classes in GGMS Classroom / LMS for room locations.
-          </p>
-
+        <!-- Summary Strip -->
+        <section class="content-card" aria-label="Attendance Summary Strip">
+          <span class="section-tag">Daily Operations Summary</span>
+          <h2>Rotation &amp; Main Office Hours</h2>
           <div class="arrival-times-grid">
             <div class="arrival-time-card">
-              <span class="arrival-label">A / Odd Day</span>
-              <strong class="arrival-value">P1, P3, P5 &amp; P7 (20m)</strong>
+              <span class="arrival-label">Active Rotation</span>
+              <span class="arrival-value">A / B / S Schedule</span>
             </div>
-
             <div class="arrival-time-card">
-              <span class="arrival-label">B / Even Day</span>
-              <strong class="arrival-value">P2, P4, P6 &amp; P8 (20m)</strong>
+              <span class="arrival-label">Session Window</span>
+              <span class="arrival-value">5:55 PM Check-In &bull; 6:22 PM EST Start</span>
             </div>
-
             <div class="arrival-time-card">
-              <span class="arrival-label">S / All Classes Day</span>
-              <strong class="arrival-value">P1–P8 (10m Each)</strong>
+              <span class="arrival-label">Main Office Hours</span>
+              <span class="arrival-value">5:45 PM &ndash; Session Close</span>
             </div>
           </div>
+        </section>
 
+        <!-- Arrival, Dismissal & Bell Windows -->
+        <section class="content-card" id="bell-windows">
+          <span class="section-tag">Schedule &amp; Check-In</span>
+          <h2>Arrival, Dismissal &amp; Bell Windows</h2>
           <ul class="attendance-policies-list">
             <li>
-              <strong>A / Odd Day:</strong> 10-minute Attendance Block (Media Center), Period 1 (20m), Period 3 (20m), Period 5 (20m), 5-minute Break / Free Period, 15-minute Lunch (Cafeteria / Courtyard Recreation), and Period 7 (20m).
+              <strong>Check-In &amp; Gates:</strong> Campus entry opens at <strong>5:55 PM EST</strong>. Students should report directly to their assigned building or advisory area before formal roll call at <strong>6:10 PM EST</strong>.
             </li>
             <li>
-              <strong>B / Even Day:</strong> 10-minute Attendance Block (Media Center), Period 2 (20m), Period 4 (20m), Period 6 (20m), 5-minute Break / Free Period, 15-minute Lunch (Cafeteria / Courtyard Recreation), and Period 8 (20m).
+              <strong>Tardy Cutoffs:</strong> Students arriving after <strong>6:22 PM EST</strong> (Block 1 start) or between periods after the transition bell are marked tardy for that block. Repeated unexcused tardies trigger office follow-up and parent/guardian outreach.
             </li>
             <li>
-              <strong>S / All Classes Day:</strong> 10-minute Attendance Block (Media Center), Periods 1–4 (10m each), 5-minute Break / Free Period, Periods 5–6 (10m each), 15-minute Lunch (Cafeteria / Courtyard Recreation), and Periods 7–8 (10m each).
+              <strong>Early-Release Rules:</strong> Early dismissals require advance guardian notification and main office verification. Students may only be released through authorized check-out procedures and are credited for blocks completed prior to release.
+            </li>
+            <li>
+              <strong>Confirming A, B, or S Day:</strong> Check the top alert banner on the homepage, review the <a href="../about/block-schedule.html" class="inline-link">Block Schedule</a>, or verify dates on the <a href="../academics/academic-calendar.html" class="inline-link">Academic Calendar</a> before session start.
             </li>
           </ul>
-        </article>
+        </section>
 
-        <!-- Tardiness, Excused Arrivals & AFK Protocol -->
-        <article class="content-card">
-          <span class="section-tag">Punctuality &amp; AFK</span>
-          <h2>Tardiness, Excused Late Arrivals &amp; AFK Protocol</h2>
+        <!-- Excused vs. Unexcused Absences -->
+        <section class="content-card" id="excused-vs-unexcused">
+          <span class="section-tag">Classification &amp; Verification</span>
+          <h2>Excused vs. Unexcused Absences</h2>
           <ul class="attendance-policies-list">
             <li>
-              <strong>Tardiness &amp; Late Check-In:</strong> Students not seated in their designated classroom when the final period transition bell rings are tardy. Students loading in after the Attendance Block must report to the Student Services reception desk for a Late Pass before entering class; instructors will deny entry without documentation.
+              <strong>Excused Absences:</strong> Absences supported by documented illness, medical or dental appointments, family emergencies, verified religious observances, or approved school-related absences.
             </li>
             <li>
-              <strong>Excused Tardies:</strong> Marked excused in the LMS only when delayed with a staff hall pass, attending an officially sanctioned staff-supervised school event/assembly/athletic activity, attending a mandatory Dean or Campus Administrator conference, or attending an active Student Support &amp; Counseling appointment.
+              <strong>Unexcused Absences:</strong> Absences without prior notice or qualifying documentation, unverified skip/walkout periods, or missed sessions due to preventable non-compliance.
             </li>
             <li>
-              <strong>AFK Protocol:</strong> For a brief break, step into the teacher's designated classroom AFK corner. Students remaining idle for more than four minutes without authorization are subject to removal by Campus Security.
+              <strong>Documentation Expectations:</strong> Guardians should submit absence notes or supporting documentation within <strong>48 hours</strong> of the student's return.
+            </li>
+            <li>
+              <strong>Who Verifies Records:</strong> <strong>Office Coordinators</strong> log and review incoming notices, while <strong>Campus Administration</strong> (including Deans and Administrators) approves disputed overrides, extended medical exemptions, and chronic-absence plans.
             </li>
           </ul>
-        </article>
+        </section>
 
-        <!-- Cumulative Tardy Consequence Matrix -->
-        <article class="content-card">
-          <span class="section-tag">Weekly Reconciliation</span>
-          <h2>Cumulative Tardy Consequence Matrix</h2>
+        <!-- Make-Up Work & Grades Hand-Off -->
+        <section class="content-card" id="makeup-work">
+          <span class="section-tag">Academics &amp; Records</span>
+          <h2>Make-Up Work &amp; Grades Hand-Off</h2>
           <ul class="attendance-policies-list">
-            <li><strong>1–3 Tardies:</strong> Verbal Warning &amp; LMS Note &mdash; Instructor logs warning into student file; student warned regarding punctuality.</li>
-            <li><strong>4 Tardies:</strong> 1 Detention &mdash; Student assigned to complete standard detention session during designated recess break.</li>
-            <li><strong>5 Tardies:</strong> 2 Detentions &mdash; Mandatory detention assignment; formal communication logged to student record.</li>
-            <li><strong>6 Tardies:</strong> In-School Suspension (ISS) &mdash; 3 Minutes &mdash; Immediate transfer to ISS room during active live session under staff monitoring.</li>
-            <li><strong>7 Tardies:</strong> In-School Suspension (ISS) &mdash; 6 Minutes &amp; 1 Detention &mdash; Extended ISS served immediately, supplemented by a secondary detention assignment.</li>
-            <li><strong>8+ Tardies:</strong> In-School Suspension (ISS) &mdash; 9 Minutes &amp; Dean Review &mdash; Maximum session ISS, behavioral contract, and formal review by Dean of Students.</li>
+            <li>
+              <strong>Requesting Assignments:</strong> Students returning from an excused absence must request missed notes, labs, and assessments from each teacher during the next instructional block or office check-in.
+            </li>
+            <li>
+              <strong>Turnaround Windows:</strong> Students generally receive <strong>two school sessions per absent day</strong> (up to five sessions for extended excused absences) to submit completed make-up work, unless an IEP/504 or SPED plan specifies otherwise.
+            </li>
+            <li>
+              <strong>Where Records Live:</strong> Official attendance statuses, verified excuse codes, and final gradebook entries are maintained in the school's official student records and gradebook system—not through informal chat messages or unverified logs.
+            </li>
           </ul>
-        </article>
+        </section>
+
+        <!-- Family & Guardian Contact Block -->
+        <section class="content-card" id="family-contact">
+          <span class="section-tag">Parent &amp; Guardian Support</span>
+          <h2>Family &amp; Guardian Contact Block</h2>
+          <p>
+            To report an upcoming absence, request an early release, or confirm whether documentation has been logged, contact the Main Office <strong>before the session begins</strong>:
+          </p>
+          <ul class="contact-channels-list">
+            <li><strong>Main Office Desk:</strong> <a href="../contact.html" class="inline-link">Submit an Attendance / Office Inquiry</a></li>
+            <li><strong>Staff &amp; Coordinator Directory:</strong> <a href="../about/staff-directory.html" class="inline-link">View Office Coordinators &amp; Administration</a></li>
+            <li><strong>Handbook &amp; Conduct Reference:</strong> <a href="https://docs.google.com/document/d/1Xnj7lx0IUZkjOiRcJS3ilMJSTYzlpuZSFnpbgfa1EK8/edit?usp=sharing" class="inline-link" target="_blank" rel="noopener">Student Code of Conduct &amp; Handbook &nearr;</a></li>
+          </ul>
+        </section>
 
       </div>
 
-      <!-- Students Section Sidebar -->
-      <aside class="sidebar-stack">
-        <div class="sidebar-card">
-          <h3>Students</h3>
-          <ul class="sidebar-nav">
-            <li><a href="activities-clubs.html">Activities &amp; Clubs</a></li>
-            <li><a href="athletics.html">Athletics</a></li>
-            <li><a href="attendance.html" class="active">Attendance</a></li>
-            <li><a href="code-of-conduct.html">Code of Student Conduct</a></li>
-            <li><a href="mental-health.html">Mental Health Resources</a></li>
+      <!-- Sidebar -->
+      <aside class="contact-stack" aria-label="Related Student Resources">
+        <div class="content-card">
+          <h3>Quick Links</h3>
+          <ul class="quick-links-list" style="margin-top: 12px;">
+            <li><a href="../about/block-schedule.html"><span>Rotating A / B / S Schedule</span><span>&rarr;</span></a></li>
+            <li><a href="../academics/academic-calendar.html"><span>Academic Calendar</span><span>&rarr;</span></a></li>
+            <li><a href="code-of-conduct.html"><span>Code of Student Conduct</span><span>&rarr;</span></a></li>
+            <li><a href="../contact.html"><span>Contact Main Office</span><span>&rarr;</span></a></li>
           </ul>
         </div>
-
-        <div class="sidebar-card sidebar-highlight">
-          <span class="section-tag">Period Rotations</span>
-          <h4>Block Schedule</h4>
-          <p>View full period times and daily rotations across our school schedule.</p>
-          <a href="../about/block-schedule.html" class="btn btn-primary" style="width: 100%; margin-top: 12px;">Block Schedule</a>
-        </div>
       </aside>
-
     </div>
-  </section>
+  </main>
 
   <!-- Footer -->
   <footer class="site-footer">
@@ -257,65 +263,27 @@
         <p class="footer-desc">
           Official campus hub for students, families, and staff of Golden Glades Middle.
         </p>
-
-        <!-- Social Media Links -->
-        <div class="social-links" aria-label="Social Media Platforms">
-          <!-- Roblox Group -->
-          <a href="https://www.roblox.com/communities/8284465" class="social-btn" target="_blank" rel="noopener" aria-label="Roblox Group" title="Roblox Group">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M5.164 0L0 18.836 18.836 24 24 5.164 5.164 0zm8.716 14.43l-4.31-1.155 1.155-4.31 4.31 1.155-1.155 4.31z"/>
-            </svg>
-          </a>
-
-          <!-- Discord -->
-          <a href="https://discord.gg/wz44AhvSnD" class="social-btn" target="_blank" rel="noopener" aria-label="Discord" title="Discord">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-            </svg>
-          </a>
-
-          <!-- YouTube -->
-          <a href="https://www.youtube.com/@goldengladesms" class="social-btn" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-            </svg>
-          </a>
-
-          <!-- Instagram -->
-          <a href="https://www.instagram.com/goldengladesms" class="social-btn" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-            </svg>
-          </a>
-
-          <!-- X (Twitter) -->
-          <a href="https://x.com/goldengladesms" class="social-btn" target="_blank" rel="noopener" aria-label="X" title="X">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-            </svg>
-          </a>
-        </div>
       </div>
 
       <div>
-        <h4>About &amp; Academics</h4>
+        <h4>Governance &amp; Directory</h4>
         <ul class="footer-links">
-          <li><a href="../about/directors-message.html">Director's Message</a></li>
+          <li><a href="../about/staff-directory.html">Staff Directory</a></li>
           <li><a href="../about/senior-leadership.html">Senior Leadership</a></li>
           <li><a href="../about/block-schedule.html">Block Schedule</a></li>
-          <li><a href="../academics/courses.html">Courses &amp; Subjects</a></li>
-          <li><a href="../academics/grade-levels.html">Grade Levels</a></li>
+          <li><a href="../about/mission-vision.html">Mission &amp; Vision</a></li>
+          <li><a href="../academics/courses.html">Course Catalog</a></li>
         </ul>
       </div>
 
       <div>
-        <h4>Students &amp; Staff</h4>
+        <h4>Policies &amp; Portals</h4>
         <ul class="footer-links">
-          <li><a href="activities-clubs.html">Activities &amp; Clubs</a></li>
-          <li><a href="code-of-conduct.html">Code of Student Conduct</a></li>
+          <li><a href="attendance.html">Attendance Policy</a></li>
+          <li><a href="https://docs.google.com/document/d/1Xnj7lx0IUZkjOiRcJS3ilMJSTYzlpuZSFnpbgfa1EK8/edit?usp=sharing" target="_blank" rel="noopener">Code of Conduct &amp; Handbook &nearr;</a></li>
+          <li><a href="https://staff.goldengladesms.org" target="_blank" rel="noopener">Staff Portal (Evalyn) &nearr;</a></li>
           <li><a href="https://careers.goldengladesms.org" target="_blank" rel="noopener">Careers &nearr;</a></li>
-          <li><a href="https://staffdocs.goldengladesms.org" target="_blank" rel="noopener">Staff Handbook &nearr;</a></li>
-          <li><a href="../contact.html">Contact Us</a></li>
+          <li><a href="../contact.html">Contact Main Office</a></li>
         </ul>
       </div>
     </div>
@@ -323,9 +291,11 @@
     <div class="container footer-bottom">
       <p>&copy; 2026 Golden Glades Middle. All rights reserved.</p>
       <div class="footer-legal">
-        <a href="code-of-conduct.html">Code of Conduct</a>
+        <a href="https://docs.google.com/document/d/1Xnj7lx0IUZkjOiRcJS3ilMJSTYzlpuZSFnpbgfa1EK8/edit?usp=sharing" target="_blank" rel="noopener">Handbook</a>
         <span>&bull;</span>
-        <a href="../contact.html">Contact Us</a>
+        <a href="../contact.html">Contact</a>
+        <span>&bull;</span>
+        <a href="../management/login.html">Management</a>
       </div>
     </div>
   </footer>
@@ -333,4 +303,3 @@
   <script src="../assets/js/main.js"></script>
 </body>
 </html>
-```[cite: 5]
